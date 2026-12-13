@@ -11,6 +11,11 @@ permissions:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    # One deploy at a time, so an older run can't replace a newer one's
+    # homelab pull request.
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
 
     steps:
       - name: Checkout learn
@@ -37,6 +42,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and push Docker image
+        id: build
         uses: docker/build-push-action@v5
         with:
           context: .
@@ -56,22 +62,16 @@ jobs:
           token: ${{ secrets.HOMELAB_REPO_TOKEN }}
           path: homelab
 
-      # Path is apps/<app>/app.yaml since homelab commit 45bec0a renamed
-      # <app>.yaml -> app.yaml. Renovate re-pins the @sha256 digest afterwards.
-      - name: Update image tag in homelab
-        run: |
-          cd homelab
-          manifest=apps/learn/app.yaml
-          grep -q "image: docker.io/lorenzolfm/learn:" "$manifest" \
-            || { echo "::error::no learn image line in $manifest - path or pattern is stale"; exit 1; }
-          sed -i "s|image: docker.io/lorenzolfm/learn:.*|image: docker.io/lorenzolfm/learn:${{ github.sha }}|" "$manifest"
-
-      - name: Commit and push to homelab
-        run: |
-          cd homelab
-          git diff --quiet && { echo "image tag already up to date"; exit 0; }
-          git config user.name "GitHub Actions"
-          git config user.email "actions@github.com"
-          git add apps/learn/app.yaml
-          git commit -m "Update learn image to ${{ github.sha }}"
-          git push
+      # homelab main takes changes only through pull requests
+      # (lorenzolfm/homelab#546). The script pins the image, opens a pull
+      # request from deploy/learn with auto-merge on and waits for the merge.
+      - name: Deploy through a homelab pull request
+        working-directory: homelab
+        env:
+          GH_TOKEN: ${{ secrets.HOMELAB_REPO_TOKEN }}
+          SHA: ${{ github.sha }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: >-
+          python3 .github/scripts/image_deploy.py
+          --app learn --source lorenzolfm/learn --sha "$SHA"
+          --pin "apps/learn/app.yaml=docker.io/lorenzolfm/learn@${DIGEST}"
