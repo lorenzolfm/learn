@@ -10,6 +10,7 @@
 
 - [Ownership](rust/ownership.md)
 - [Borrowing](rust/borrowing.md)
+- [Types in Memory](rust/types-in-memory.md)
 
 # System Design
 
