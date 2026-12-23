@@ -10,6 +10,8 @@
 
 - [Ownership](rust/ownership.md)
 - [Borrowing](rust/borrowing.md)
+- [Async](rust/async.md)
+- [Async in Practice](rust/async-in-practice.md)
 
 # System Design
 
