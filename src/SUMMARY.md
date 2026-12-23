@@ -9,6 +9,7 @@
 # Rust
 
 - [Ownership](rust/ownership.md)
+- [Borrowing](rust/borrowing.md)
 
 # System Design
 
