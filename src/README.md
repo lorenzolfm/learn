@@ -16,6 +16,8 @@ This is my open learning notebook. I've built it because I believe that the best
 ### Rust
 - [Ownership](rust/ownership.md)
 - [Borrowing](rust/borrowing.md)
+- [Lifetimes](rust/lifetimes.md)
+- [Types in Memory](rust/types-in-memory.md)
 - [Traits](rust/traits.md)
 
 ### System Design
