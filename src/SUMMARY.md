@@ -16,6 +16,7 @@
 - [Concurrency](rust/concurrency.md)
 - [Async](rust/async.md)
 - [Async in Practice](rust/async-in-practice.md)
+- [Unsafe](rust/unsafe.md)
 
 # System Design
 
