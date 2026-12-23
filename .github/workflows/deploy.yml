@@ -32,6 +32,9 @@ jobs:
       - name: Build the book
         run: nix develop -c mdbook build
 
+      - name: Name the drawings after their contents
+        run: ./stamp-scenes.sh
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
