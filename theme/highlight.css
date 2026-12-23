@@ -1,0 +1,8 @@
+.hljs{display:block;overflow-x:auto;color:var(--ink)}
+.hljs-comment,.hljs-quote{color:var(--dim)}
+.hljs-keyword,.hljs-selector-tag,.hljs-meta,.hljs-meta .hljs-keyword{color:var(--code)}
+.hljs-string,.hljs-regexp{color:var(--static)}
+.hljs-number,.hljs-literal{color:var(--heap)}
+.hljs-title,.hljs-section,.hljs-built_in,.hljs-type{color:var(--stack)}
+.hljs-addition{color:var(--stack)}.hljs-deletion{color:var(--bad)}
+.hljs-emphasis{font-style:italic}.hljs-strong{font-weight:700}

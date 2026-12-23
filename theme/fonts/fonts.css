@@ -1,0 +1,2 @@
+/* Replaces mdBook's own fonts. The faces are in theme/head.hbs, so the page
+   finds them without waiting for another file. */
