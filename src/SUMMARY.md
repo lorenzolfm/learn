@@ -10,6 +10,7 @@
 
 - [Ownership](rust/ownership.md)
 - [Borrowing](rust/borrowing.md)
+- [Lifetimes](rust/lifetimes.md)
 
 # System Design
 
