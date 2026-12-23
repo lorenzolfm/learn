@@ -20,6 +20,8 @@ This is my open learning notebook. I've built it because I believe that the best
 - [Types in Memory](rust/types-in-memory.md)
 - [Traits](rust/traits.md)
 - [Concurrency](rust/concurrency.md)
+- [Async](rust/async.md)
+- [Async in Practice](rust/async-in-practice.md)
 
 ### System Design
 - [Fast, Reliable, Scalable](system-design/fast-reliable-scalable.md)

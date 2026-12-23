@@ -14,6 +14,8 @@
 - [Types in Memory](rust/types-in-memory.md)
 - [Traits](rust/traits.md)
 - [Concurrency](rust/concurrency.md)
+- [Async](rust/async.md)
+- [Async in Practice](rust/async-in-practice.md)
 
 # System Design
 
