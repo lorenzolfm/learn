@@ -10,6 +10,9 @@
 
 - [Ownership](rust/ownership.md)
 - [Borrowing](rust/borrowing.md)
+- [Lifetimes](rust/lifetimes.md)
+- [Types in Memory](rust/types-in-memory.md)
+- [Traits](rust/traits.md)
 - [Concurrency](rust/concurrency.md)
 
 # System Design
