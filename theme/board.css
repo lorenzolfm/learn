@@ -170,3 +170,4 @@ html.board,html.paper{--bg:#fff;--well:#fff;--fg:#000;--ink:#000;--dim:#444;--li
 .scene,.scene>*{visibility:visible!important;min-height:0!important}.drawn{display:block!important}
 .content main{display:block}.content main>h1:first-child{font-size:42pt}
 }
+@media print{html,html.board,html.paper{background:#fff!important;color-scheme:light!important}}
