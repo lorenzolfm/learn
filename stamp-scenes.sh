@@ -4,10 +4,12 @@
 # the drawings are served from a folder named after their contents. They import
 # each other by relative path, so a page gets all of them from one version.
 set -euo pipefail
+# The order of *.js is part of the name, and it depends on the locale.
+export LC_ALL=C
 cd "$(dirname "$0")"
 
 [ -d book/scenes ] || { echo "no book/scenes; run mdbook build first" >&2; exit 1; }
-version=$(cd book/scenes && LC_ALL=C sha256sum -- *.js | sha256sum | cut -c1-12)
+version=$(cd book/scenes && sha256sum -- *.js | sha256sum | cut -c1-12)
 now="scenes-$version"
 mv book/scenes "book/$now"
 find book -name '*.html' -exec sed -i -E "s#(src|href)=\"([^\"]*)scenes/(kit|stage)\.js\"#\1=\"\2$now/\3.js\"#g" {} +
