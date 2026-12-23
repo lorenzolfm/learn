@@ -2,3 +2,5 @@
 
 TBD
 
+<div class="scene" data-scene="blank"></div>
+

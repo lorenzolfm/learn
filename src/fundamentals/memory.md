@@ -1,6 +1,6 @@
 # Memory
 
-One of the coolest things about computers is that they are extremely complex machines that can execute a wide variety of tasks. Somehow humanity went from making fire to building machines that harness the physicalproperties of silicon and electrons to do that. Yet, at a higher abstraction level, their building blocks are quite simple and elegant.
+One of the coolest things about computers is that they are extremely complex machines that can execute a wide variety of tasks. Somehow humanity went from making fire to building machines that harness the physical properties of silicon and electrons to do that. Yet, at a higher abstraction level, their building blocks are quite simple and elegant.
 
 A computer program is basically just a bunch of instructions and data. Instructions execute one after another and tell the CPU how to manipulate that data.
 
@@ -9,6 +9,8 @@ One interesting aspect of data is that it doesn't come in a single shape or form
 When your computer executes a program, the operating system hands the program an address space -- a private range of addresses. The program is blind to how this range of addresses is actually laid out on the hardware. This is a problem for the OS to solve.
 
 The instructions and data of the program live in the address space and are laid out in a standard shape. It looks like this:
+
+<div class="scene" data-scene="space">
 
 ```text
      high addresses
@@ -29,6 +31,8 @@ The instructions and data of the program live in the address space and are laid 
     +-----------------+
      low addresses
 ```
+
+</div>
 
 On the very "bottom" lives the machine code of the program, the instructions that control its behavior. Next to it, there's a block responsible for storing static data. Finally, we have the stack and the heap, which grow towards each other.
 
@@ -81,6 +85,8 @@ The stack (also known as the _call stack_) is the **region of memory that's used
 
 ### Example
 
+<div class="scene" data-scene="frames">
+
 ```rust
 fn add(a: i64) -> i64 {
     let b = 24;
@@ -122,6 +128,8 @@ time ---------------------------------------------------------------------------
 
 `ret` and `sfp` are the return address and the saved frame pointer.
 
+</div>
+
 * `main`'s frame reserves room for `a` and `c` the moment it is entered; the `?` means the space exists but nothing has been written to it yet.
 * `add`'s frame comes into existence when the call happens and is gone when the function returns. And the two `a`s stay separate: the call **copies** the 24 out of `main`'s frame into `add`'s.
 * `return c` also copies 48 out into `main`'s `c`.
@@ -129,6 +137,8 @@ time ---------------------------------------------------------------------------
 ### Pop does not delete
 
 When a frame is popped, no data gets deleted. It just sits there until something overwrites it. In a low-level programming language like C, nothing stops you from holding on to a pointer into a frame that has already been popped and reading it anyway. What you get back is **undefined behavior**.
+
+<div class="scene" data-scene="ghost">
 
 ```c
 #include <stdio.h>
@@ -156,6 +166,8 @@ $ gcc -O0 -fno-stack-protector -o ub ub.c
 $ ./ub
 99
 ```
+
+</div>
 
 `overwrite` was handed the same stack space as `leak`, and `y` was written to the exact address that was used to hold `x`. Since compilers nowadays are smarter, we had to do some tricks to trigger the UB. Check out what the program prints if you comment out the `overwrite` call.
 
@@ -194,6 +206,8 @@ Asking for space is a function call. The **allocator** keeps track of which part
 
 A pointer, on the other hand, is small and always the same size. So the usual shape is that **the pointer lives on the stack and the data it points to lives on the heap**:
 
+<div class="scene" data-scene="shape">
+
 ```text
    stack frame of main               heap
  +----------------------+        +---+---+---+---+---------------+
@@ -203,9 +217,13 @@ A pointer, on the other hand, is small and always the same size. So the usual sh
  +----------------------+
 ```
 
+</div>
+
 ### Example
 
 A `Vec` is exactly that: three fields on the stack, the elements on the heap.
+
+<div class="scene" data-scene="vec">
 
 ```rust
 fn main() {
@@ -226,12 +244,16 @@ len 3 cap 4 ptr 0x5f23474dcb50
 len 4 cap 4 ptr 0x5f23474dcb50
 ```
 
+</div>
+
 * `Vec::new()` doesn't allocate anything. There are no elements yet, so there's nothing to hold them in.
 * The first `push` asks the allocator for room and gets back a chunk with space for 4. Pushes 2, 3 and 4 are just writes into space that already exists.
 
 ### Free does not delete
 
 `free` just tells the allocator the chunk is available again. Your pointer still holds the same address. It's now a **dangling pointer**, and reading through it is **undefined behavior**.
+
+<div class="scene" data-scene="freed">
 
 ```c
 #include <stdio.h>
@@ -258,6 +280,8 @@ p  = 0x5e02e1cbd310 holds 42
 q  = 0x5e02e1cbd310 holds 99
 *p = 99
 ```
+
+</div>
 
 Rust stops this with ownership. `drop` takes the `Box` by value, so the value is moved and the name is dead from that point on:
 
@@ -297,6 +321,8 @@ Every value in every language has one. What the three regions give you are three
 | Stack | when the frame is pushed | when the frame is popped | the shape of your call graph |
 | Heap | when you ask the allocator | when someone frees it | you, at runtime |
 
+<div class="scene" data-scene="lifetimes">
+
 ```text
 time ------------------------------------------------------------------->
 
@@ -310,6 +336,8 @@ time ------------------------------------------------------------------->
                    alloc                        free
 ```
 
+</div>
+
 Static and stack lifetimes are **decided at compile time** -- the compiler knows where the binary's data segment ends up and it knows where every `push` and `pop` goes, because they're determined by the code, not by what the code computes. Heap lifetimes are the odd one out: **nothing in the source says when the chunk goes back**. That's a decision made while the program runs.
 
 ### It's always the same bug
@@ -321,6 +349,8 @@ Both C examples here are the same mistake wearing different clothes. In both cas
 1. **Trust the programmer.** You keep the lifetimes in your head and write `free` in the right place. When you're wrong you get undefined behavior. Total control, fast but error-prone.
 2. **Decide at runtime.** A garbage collector handles data allocation and deallocation while the program runs. The dangling pointer becomes impossible, but you pay an overhead at runtime, because the collector halts the program to do its work and you don't know exactly when that's going to happen. No control, slow and safe.
 3. **Prove it at compile time.** The compiler tracks, for every reference, the region of code where its referent is guaranteed alive, and refuses to compile a program where a reference escapes that region. You pay for it in compile errors instead of crashes, and the checking leaves nothing behind at runtime. No control, fast and safe.
+
+<div class="scene" data-scene="ways"></div>
 
 ## Summary
 

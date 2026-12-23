@@ -41,6 +41,8 @@ But what if there were a third way? What if the language's type system could enf
 * An **owner** is whatever holds the value: a variable, a struct field, an element of a collection or a `Box`.
 * A **scope** is the part of the code where a variable can be used.
 
+<div class="scene" data-scene="owners">
+
 ```rust
 fn main() {
     let s = String::from("hello"); // s owns the String
@@ -52,11 +54,15 @@ fn main() {
 }
 ```
 
+</div>
+
 Having a single owner per value and making it responsible for deallocating the data when it goes out of scope means that every allocation is paired with exactly one free[^leaks], and the compiler knows where that free happens. The programmer never has to remember to free anything, and no garbage collector has to run to find out what's no longer used. Because there's only ever one owner, the value can't be freed twice. Because the owner frees it only when it goes out of scope, the value can't be freed while the owner can still use it.
 
 ## Moves
 
 `let t = s;` in the example above is a **move**. To see what that actually does, look at what a `String` is in memory. Like the `Vec` in the [Memory](../fundamentals/memory.md#why-the-stack-isnt-enough) chapter, it's three fields on the stack (a pointer, a length and a capacity) and the bytes themselves on the heap:
+
+<div class="scene" data-scene="move">
 
 ```text
    stack frame of main               heap
@@ -67,7 +73,11 @@ Having a single owner per value and making it responsible for deallocating the d
  +----------------------+
 ```
 
+</div>
+
 A move copies those three fields, bit for bit, into the new variable. The heap isn't touched: nothing is allocated and the bytes don't go anywhere.
+
+<div class="drawn">
 
 ```text
    stack frame of main               heap
@@ -81,6 +91,8 @@ A move copies those three fields, bit for bit, into the new variable. The heap i
  | t.cap: 5             |
  +----------------------+
 ```
+
+</div>
 
 Now two variables hold the same pointer. If both were owners, both would free the buffer when they went out of scope: a **double free**. That's what rule 2 is for. After `let t = s;`, `t` is the owner and `s` is treated as **uninitialized**. Its bits are still sitting in the frame, because moving, like popping a frame or freeing a chunk, doesn't erase anything. The compiler just won't let you read them:
 
@@ -173,6 +185,8 @@ s on the heap: 0x5eee9757fdd0, t on the heap: 0x5eee9757fdf0
 
 Two buffers this time, each with its own owner. Every `Copy` type is also `Clone`, because `Copy` requires it, which is why the derive lists both. For those types `.clone()` just copies the bits.
 
+<div class="scene" data-scene="copies"></div>
+
 |       | What gets copied | Source usable after? | Cost |
 |-------|------------------|----------------------|------|
 | Move  | the value's bytes | no | fixed, the size of the type |
@@ -196,6 +210,8 @@ The compiler inserts that call at the closing brace of the owner's scope, so you
 
 You can implement `Drop` on your own types to run code when their values go away:
 
+<div class="scene" data-scene="drop">
+
 ```rust
 struct Noisy(&'static str);
 
@@ -217,6 +233,8 @@ end of main
 dropping b
 dropping a
 ```
+
+</div>
 
 ## Summary
 
