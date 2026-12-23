@@ -15,6 +15,7 @@ This is my open learning notebook. I've built it because I believe that the best
 
 ### Rust
 - [Ownership](rust/ownership.md)
+- [Borrowing](rust/borrowing.md)
 
 ### System Design
 - [Fast, Reliable, Scalable](system-design/fast-reliable-scalable.md)
