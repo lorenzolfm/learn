@@ -3,6 +3,8 @@
 //   a hollow cell is room nobody has written to, or that was given back,
 //   blue is the stack, orange the heap, yellow static data, lilac machine code,
 //   an arrow is a pointer, and red is a mistake.
+// Between machines: green is a request or a message on its way, and red is
+// whatever is slow, broken or too much.
 
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const mix = (a, b, p) => a + (b - a) * p;
@@ -10,7 +12,7 @@ export const ease = (p) => { p = clamp(p); return p < 0.5 ? 4 * p * p * p : 1 - 
 export const part = (p, a, b) => clamp((p - a) / (b - a));
 export const mixAt = (a, b, p) => ({ x: mix(a.x, b.x, p), y: mix(a.y, b.y, p), w: mix(a.w ?? 0, b.w ?? 0, p), h: mix(a.h ?? 0, b.h ?? 0, p) });
 
-const names = ["bg", "well", "fg", "dim", "line", "stack", "heap", "static", "code", "bad", "stack-fill", "heap-fill", "static-fill", "code-fill", "on-fill"];
+const names = ["bg", "well", "fg", "dim", "line", "stack", "heap", "static", "code", "flow", "bad", "stack-fill", "heap-fill", "static-fill", "code-fill", "flow-fill", "on-fill"];
 const number = (hex) => hex.length === 4
   ? [1, 2, 3].map((i) => parseInt(hex[i] + hex[i], 16))
   : [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -86,6 +88,27 @@ export class Pen {
       if (dash) ctx.setLineDash(dash);
       ctx.strokeRect(x + wide / 2, y + wide / 2, w - wide, h - wide);
     }
+    ctx.restore();
+  }
+  // A plain straight line, drawn from its root as grow goes to 1.
+  line(a, b, { grow = 1, tone = "dim", wide = 2, alpha = 1, dash } = {}) {
+    if (alpha <= 0.004 || grow <= 0.002) return;
+    const { ctx } = this;
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.strokeStyle = this.tone(tone);
+    ctx.lineWidth = wide;
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mix(a.x, b.x, grow), mix(a.y, b.y, grow)); ctx.stroke();
+    ctx.restore();
+  }
+  dot(x, y, r, { tone = "flow-fill", alpha = 1 } = {}) {
+    if (alpha <= 0.004) return;
+    const { ctx } = this;
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.fillStyle = this.tone(tone);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
     ctx.restore();
   }
   // One cell of memory. own: 1 solid, 0 hollow. The text stays either way.
