@@ -132,7 +132,7 @@ fn main() {
 }
 ```
 
-`offset_of!` says how many bytes there are between the start of the struct and the start of the field. The fields add up to 1 + 8 + 4 + 2 = 15 bytes. Here's what I get running it as it is, and then with a `#[repr(C)]` on top of the struct:
+`offset_of!` says how many bytes there are between the start of the struct and the start of the field. The fields add up to 1 + 8 + 4 + 2 = 15 bytes. Here's what it prints as it is, and then with a `#[repr(C)]` on top of the struct:
 
 ```text
 struct Order          #[repr(C)] struct Order
@@ -167,7 +167,7 @@ Neither of them is 15, and one is 50% bigger than the other with the same fields
 * There can be padding at the end too. The size of a type is always a multiple of its alignment, and we'll see why in a minute.
 * `repr(C)` keeps the fields **in the order you wrote them**. By default Rust is free to **reorder** them, so you can declare them in the order that makes sense to read.
 
-> What I printed for the default is what my compiler (rustc 1.100) does with this struct today. **It isn't a promise.** All that Rust guarantees is that the fields are aligned and don't overlap, and that the struct is aligned to at least as much as its most demanding field. The order can change with the next compiler version, and even two structs with the same fields can end up different. Ask with `offset_of!`, never hardcode it.
+> The output for the default is what rustc 1.100 does with this struct today. **It isn't a promise.** All that Rust guarantees is that the fields are aligned and don't overlap, and that the struct is aligned to at least as much as its most demanding field. The order can change with the next compiler version, and even two structs with the same fields can end up different. Ask with `offset_of!`, never hardcode it.
 
 ### Choosing the layout
 
@@ -298,7 +298,7 @@ A reference works the same way. It can never be null, so the address 0 is free, 
 
 A `String` has a niche as well. A capacity can never be larger than `isize::MAX`, so half of the possible values of that field are never used.
 
-> Which pattern becomes `None` is up to the compiler, and the numbers in the drawing are just the ones I got when I printed them. But for a few types it's **guaranteed** that the `Option` costs nothing: `&T`, `&mut T`, `Box<T>`, `NonNull<T>`, function pointers and the `NonZero` integers. For all of them (when `T` has a known size), `None` is all zeros. That's why you can use an `Option<&T>` where a C function takes a nullable pointer.
+> Which pattern becomes `None` is up to the compiler, and the numbers in the drawing are just the ones that rustc 1.100 picks. But for a few types it's **guaranteed** that the `Option` costs nothing: `&T`, `&mut T`, `Box<T>`, `NonNull<T>`, function pointers and the `NonZero` integers. For all of them (when `T` has a known size), `None` is all zeros. That's why you can use an `Option<&T>` where a C function takes a nullable pointer.
 
 If you have an id that's never 0, a `NonZeroU32` gives the compiler the same hint: `Option<NonZeroU32>` takes 4 bytes instead of 8.
 
