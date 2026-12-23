@@ -12,4 +12,5 @@
 
 # System Design
 
+- [Fast, Reliable, Scalable](system-design/fast-reliable-scalable.md)
 - [From zero to a million](system-design/from-one-to-one-million.md)

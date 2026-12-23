@@ -2,12 +2,12 @@
    drawings, in the code beside them and in the words of a chapter. */
 html.board{color-scheme:dark;
   --bg:#17251f;--well:#101b16;--fg:#f3f0e4;--ink:#f3f0e4;--dim:#a3b5aa;--line:#3a4d44;
-  --stack:#79c3ec;--heap:#ff9b5e;--static:#f2cf63;--code:#bda9ee;--bad:#ff6b78;
-  --stack-fill:#79c3ec;--heap-fill:#ff9b5e;--static-fill:#f2cf63;--code-fill:#bda9ee;--on-fill:#101b16}
+  --stack:#79c3ec;--heap:#ff9b5e;--static:#f2cf63;--code:#bda9ee;--flow:#74e0b4;--bad:#ff6b78;
+  --stack-fill:#79c3ec;--heap-fill:#ff9b5e;--static-fill:#f2cf63;--code-fill:#bda9ee;--flow-fill:#74e0b4;--on-fill:#101b16}
 html.paper{color-scheme:light;
   --bg:#ffffff;--well:#eef3ef;--fg:#1b2a23;--ink:#1b2a23;--dim:#54665c;--line:#c3cfc7;
-  --stack:#12638f;--heap:#a8450a;--static:#735a00;--code:#6146a8;--bad:#bd1c36;
-  --stack-fill:#8fd0f2;--heap-fill:#ffab77;--static-fill:#f5d670;--code-fill:#cdbdf5;--on-fill:#1b2a23}
+  --stack:#12638f;--heap:#a8450a;--static:#735a00;--code:#6146a8;--flow:#0b6b4b;--bad:#bd1c36;
+  --stack-fill:#8fd0f2;--heap-fill:#ffab77;--static-fill:#f5d670;--code-fill:#cdbdf5;--flow-fill:#7fdcb5;--on-fill:#1b2a23}
 html.board,html.paper{
   --sidebar-bg:var(--well);--sidebar-fg:var(--fg);--sidebar-non-existant:var(--dim);--sidebar-active:var(--heap);--sidebar-spacer:var(--line);
   --scrollbar:var(--line);--icons:var(--dim);--icons-hover:var(--fg);--links:var(--fg);
@@ -52,7 +52,7 @@ code{font-family:var(--mono-font)!important;font-variant-ligatures:none}
 main>h1+.scene{margin-top:0}
 h1 .bits{display:block;height:auto;margin-top:.12em;margin-left:.03em}
 h1 .word{display:inline-block;white-space:nowrap;margin-bottom:.14em}
-.tint-stack{color:var(--stack)}.tint-heap{color:var(--heap)}.tint-static{color:var(--static)}.tint-code{color:var(--code)}.tint-bad{color:var(--bad)}
+.tint-stack{color:var(--stack)}.tint-heap{color:var(--heap)}.tint-static{color:var(--static)}.tint-code{color:var(--code)}.tint-flow{color:var(--flow)}.tint-bad{color:var(--bad)}
 
 .content blockquote{margin:1.6em 0;padding:0 0 0 1.4em;border:0;border-inline-start:3px solid var(--line);color:var(--fg);font-style:italic}
 .content :not(pre)>code{background:none;padding:0;color:inherit;font-size:.86em}
@@ -164,7 +164,7 @@ html.pinned #mdbook-menu-bar{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.say>div,.say>.now,.src .lines>div,.src .line{transition:none}}
 @media print{
 .content pre>code{white-space:pre!important;font-size:7.6pt!important;line-height:1.4!important;overflow:visible!important}
-html.board,html.paper{--bg:#fff;--well:#fff;--fg:#000;--ink:#000;--dim:#444;--line:#999;--stack:#000;--heap:#000;--static:#000;--code:#000;--bad:#000}
+html.board,html.paper{--bg:#fff;--well:#fff;--fg:#000;--ink:#000;--dim:#444;--line:#999;--stack:#000;--heap:#000;--static:#000;--code:#000;--flow:#000;--bad:#000}
 .track,.chapters,h1 .bits,.source>button{display:none!important}
 .source>div{display:block!important;content-visibility:visible!important}
 .scene,.scene>*{visibility:visible!important;min-height:0!important}.drawn{display:block!important}
