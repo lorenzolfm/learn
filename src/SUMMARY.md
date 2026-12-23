@@ -10,6 +10,7 @@
 
 - [Ownership](rust/ownership.md)
 - [Borrowing](rust/borrowing.md)
+- [Unsafe](rust/unsafe.md)
 
 # System Design
 
