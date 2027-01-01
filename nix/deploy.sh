@@ -1,7 +1,9 @@
-# Pushes the image and pins it in homelab, through a pull request that merges
-# itself once homelab's checks pass. A rerun is safe.
+# Pushes the image and pins it in homelab: on main with HOMELAB_DEPLOY_KEY, or
+# through a pull request that merges itself without it. A rerun is safe.
 shopt -s inherit_errexit
 : "${DOCKERHUB_USERNAME:?}" "${DOCKERHUB_TOKEN:?}" "${HOMELAB_REPO_TOKEN:?}"
+homelab_deploy_key="${HOMELAB_DEPLOY_KEY:-}"
+unset HOMELAB_DEPLOY_KEY
 
 repository=docker.io/lorenzolfm/learn
 manifest=apps/learn/app.yaml
@@ -64,5 +66,5 @@ if ! is_ancestor "$pin" "$sha"; then
 fi
 
 cd "$homelab"
-python3 .github/scripts/image_deploy.py --app learn --source lorenzolfm/learn \
+HOMELAB_DEPLOY_KEY="$homelab_deploy_key" python3 .github/scripts/image_deploy.py --app learn --source lorenzolfm/learn \
   --sha "$sha" --pin "$manifest=$repository@$digest"

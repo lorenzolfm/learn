@@ -40,5 +40,7 @@ They build the site and its image, follow every link inside the site, parse the
 drawings, and ask the site's nginx for every file.
 
 A push to `main` runs the `deploy` step in `ci.toml`. It pushes the image and
-opens a pull request in homelab that merges itself. Nix builds all of it, with
-the versions in `flake.lock`, so `nix flake update` also updates nginx.
+opens a pull request in homelab that merges itself. To push the new pin straight
+to homelab's `main` instead, give this project the secret `HOMELAB_DEPLOY_KEY` in
+garimpo and name it in the step's `secrets`. Nix builds all of it, with the
+versions in `flake.lock`, so `nix flake update` also updates nginx.
